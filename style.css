@@ -22,9 +22,15 @@ header .round{background:var(--card);border:1px solid var(--border)}
 .top,.row,footer{justify-content:space-between}
 .hero,.card,dialog{border-radius:24px;padding:clamp(16px,4vw,28px);overflow:hidden}
 .hero{background:var(--sun);position:relative;isolation:isolate;padding:clamp(18px,5vw,36px)}
-.hero:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 6deg at 75% 55%,#fff7 0deg 8deg,transparent 8deg 20deg);mask-image:radial-gradient(ellipse 66% 110% at 75% 55%,black,transparent);z-index:-1}
-.theme1 .hero:before{background:repeating-radial-gradient(circle at 75% 55%,#fff9 0px 2px,transparent 2.5px 35px)}
-.theme2 .hero:before{background:radial-gradient(white 1px,transparent 1.5px) 2px 3px/38px 39px,radial-gradient(ellipse at 75% 55%,#a877ef,#6752ad)}
+.hero:before,.ambience{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.hero:before{content:'';background:radial-gradient(circle at 74% 58%,#fff5,transparent 58%)}
+.ambience{left:74%;top:58%;width:210%;aspect-ratio:1;inset-inline-end:auto;bottom:auto;background:repeating-conic-gradient(#fff4 0 9deg,transparent 10deg 20deg);mask-image:radial-gradient(circle,black 0%,transparent 42%);transform:translate(-50%,-50%);animation:orbit 156s linear infinite}
+.theme1 .ambience{width:125%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 8%,#fff9 8.1% 8.5%,transparent 8.7% 11%);mask-image:radial-gradient(circle,black 31%,transparent 64%);transform:translate(-50%,-50%) rotate(-22deg) scaleY(.72);animation:breathe 7s ease-in-out infinite alternate}
+.theme2 .hero:before{background:radial-gradient(circle at 75% 58%,#9d79ec,transparent 54%)}
+.theme2 .ambience{width:130%;background:radial-gradient(circle at 11px 20px,#fffc 1px,transparent 1.65px) 0 0/47px 49px,radial-gradient(circle at 36px 26px,#fdf7 1.35px,transparent 1.9px) 0 0/57px 63px;mask-image:radial-gradient(circle,black 16%,transparent 61%);animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes breathe{to{transform:translate(-50%,-50%) rotate(-14deg) scale(1.05,.78)}}
+@keyframes twinkle{from{opacity:.68}to{opacity:1;transform:translate(-49%,-51%)}}
 .name{gap:10px;font-size:clamp(1.13rem,4vw,1.63rem);min-width:0}
 .name b,.item b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:left;letter-spacing:-.025em}
 .badge{width:36px;height:36px}
@@ -38,12 +44,25 @@ header .round{background:var(--card);border:1px solid var(--border)}
 .num.long{font-size:clamp(2rem,8vw,4.4rem)}
 .info p{font-size:.875rem;gap:5px;margin:12px 0 16px;opacity:.8;font-weight:600;white-space:nowrap}
 .info button{background:#fff5;border:1px solid #2224;font-size:.94rem;padding:0 13px}
-.art{display:grid;place-items:center;position:relative;pointer-events:none}
-.art:before,.art:after{content:'✦';position:absolute;left:2%;top:0;font:900 1.5rem/1 ui-rounded}
-.art:after{top:auto;bottom:15%;left:auto;right:7%;color:white}
-.art img{width:110%;max-width:344px;position:absolute;animation:float 3s ease-in-out infinite}
+button.art{display:grid;place-items:center;position:relative;background:transparent;min-width:0;width:100%;height:100%;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.art:before,.art:after{content:'✦';position:absolute;left:1%;top:6%;font:900 1.5rem/1 ui-rounded,system-ui;color:white;animation:glow 3.2s ease-in-out alternate infinite}
+.art:after{top:auto;bottom:18%;left:auto;right:5%;color:var(--ink);font-size:1.05rem;animation-delay:-2.1s}
+.floating{pointer-events:none;width:110%;max-width:344px;position:absolute;animation:float 3s ease-in-out infinite}
+.character{display:block;width:100%;aspect-ratio:360/290;background-size:600% 100%;background-repeat:no-repeat;transform-origin:50% 80%}
+.pose1{animation:wave .47s ease-in-out}
+.pose2{animation:win .47s ease-out}
+.pose3{animation:wink .47s ease-in-out}
+.pose4{animation:love .47s ease-in-out}
+.pose5{animation:jump .47s ease-out}
+.combo{position:absolute;right:0;bottom:3px;pointer-events:none;font-size:.88rem;font-weight:850;font-variant-numeric:tabular-nums;background:var(--card);color:var(--ink);opacity:0;transition:opacity .15s;border-radius:20px;padding:4px 10px}
+.combo.on{opacity:.9}
+@keyframes glow{to{transform:rotate(12deg) translateY(-4px) scale(.8);opacity:.73}}
 @keyframes float{50%{transform:translateY(-4px) rotate(1deg)}}
-@media(prefers-reduced-motion:reduce){.art img{animation:none}}
+@keyframes wave{30%{transform:rotate(-7deg)}70%{transform:rotate(2deg)}}
+@keyframes win{35%{transform:translateY(-5%) scale(1.05)}75%{transform:translateY(1%)}}
+@keyframes wink{42%{transform:rotate(8deg) translateX(2%)}}
+@keyframes love{30%,72%{transform:scale(1.055)}53%{transform:scale(.99)}}
+@keyframes jump{12%{transform:scale(1.04,.93)}48%{transform:translateY(-13%) rotate(-4deg)}86%{transform:scale(1.04,.96)}}
 .grid{display:grid;gap:16px;margin-top:16px}
 .card,dialog{background:var(--card);border:1px solid var(--border)}
 .center{text-align:center}.center button{margin:16px auto 0}
@@ -55,7 +74,7 @@ h2 small{font-size:.875rem;background:var(--flat);border-radius:14px;color:var(-
 .item.active,.now{background:var(--soft);border-color:var(--accent)}
 .add{background:transparent;border:1px dashed var(--border);color:var(--muted);min-height:46px}
 .days{display:grid;grid-template-columns:repeat(7,1fr);margin:16px -4px;gap:2px;color:var(--muted);font-size:.875rem;font-weight:650}
-.days div{display:grid;justify-items:center;gap:7px;padding:9px 0;border-radius:15px}
+.days>span{display:grid;justify-items:center;gap:7px;padding:9px 0;border-radius:15px}
 .days i{display:grid;place-items:center;width:clamp(29px,8.5vw,37px);aspect-ratio:1;border-radius:50%;background:var(--flat);font-style:normal}
 .days .yes{background:var(--accent);color:#221f22}
 .days .now{color:var(--ink)}
@@ -80,7 +99,7 @@ input[type=checkbox]{width:21px;height:21px;accent-color:var(--primary)}
 .error a,.error button{display:inline-flex;align-items:center;margin-top:8px;min-height:40px;padding:0 15px;border-radius:30px;background:var(--primary);color:var(--reverse);font-weight:700;text-decoration:none}
 .error a{display:flex;width:fit-content}
 .save{min-height:46px}
-@media(min-width:650px){.heroBody{padding-top:0;min-height:220px}.info strong,.num{display:inline-block}.info strong{margin-left:14px}.art img{width:95%;bottom:-128px}.info p{font-size:1rem}.hero{min-height:306px}.grid{grid-template-columns:.86fr 1.14fr}.card{padding:20px}.days{margin-block:20px}.progress{min-width:0}}
+@media(min-width:650px){.heroBody{padding-top:0;min-height:220px}.heroBody button.art{min-height:214px}.info strong,.num{display:inline-block}.info strong{margin-left:14px}.floating{width:94%;max-width:324px}.info p{font-size:1rem}.hero{min-height:306px}.grid{grid-template-columns:.86fr 1.14fr}.card{padding:20px}.days{margin-block:20px}.progress{min-width:0}}
 @media(max-width:365px){header{gap:5px}header b{font-size:1.38rem}button{padding-inline:10px}.hero,.card{padding:13px}.info p{font-size:.8rem}footer span{font-size:.82rem}.badge{width:31px;height:31px}.info button{padding-inline:8px}}
 .setupInner{max-width:440px;margin:0 auto}
 .secure{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.91rem}
@@ -111,3 +130,56 @@ dialog:has(.account){overflow-y:auto}
 .statusLine{display:flex;align-items:flex-start;gap:12px}
 .statusLine svg{flex-shrink:0;margin-top:1px}
 .statusLine b{display:block;margin-bottom:4px}
+.progress .weekOpen{padding:0;background:transparent;min-height:35px;font:inherit;letter-spacing:inherit;white-space:normal;text-align:left;justify-content:flex-start}
+.weekOpen svg{color:var(--muted)}
+.progress button.days{display:grid;width:calc(100% + 8px);padding:0;margin:13px -4px 16px;gap:2px;background:none;border-radius:12px;font-weight:650;grid-template-columns:repeat(7,minmax(0,1fr));font-size:.875rem}
+.themeLink{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;color:inherit;font-weight:700;border-radius:22px;background:var(--flat);padding:6px 12px;text-decoration:none}
+.setupCard .themeLink{margin-top:12px}
+.install img{border-radius:24%;width:42%;margin:16px auto 22px;box-shadow:0 6px 25px #24202820;animation:none}
+.calendarDialog{width:min(95vw,450px)}
+.calendar{margin-top:16px;--red:#b83043}
+.theme2 .calendar{--red:#ff9daf}
+.calendarTools,.monthRow,.pickers,.calendar label,.calendarKey,.dayInfo div{display:flex;align-items:center;gap:8px}
+.calendar label{position:relative;min-width:0;font-weight:750}
+.calendarTools,.monthRow{justify-content:space-between;margin-bottom:12px}
+.calendar .selectLine{background:var(--flat);padding:7px 10px;border-radius:14px;min-height:42px}
+.selectLine img{width:27px}
+.calendar .selectLine span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.calendar label svg{flex:none}
+.calendar .today{background:var(--soft)}
+.calendar select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.calendar label:focus-within{outline:2px solid var(--ink);outline-offset:1px}
+.pickers label{min-height:40px;font-size:clamp(1rem,4.7vw,1.18rem);gap:3px;letter-spacing:-.03em}
+.monthRow button{width:40px;padding:0;flex-shrink:0}
+.calendarArea{touch-action:pan-y;overflow:hidden;user-select:none;-webkit-user-select:none}
+.weekdays,.monthGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.weekdays{font-size:.84rem;text-align:center;font-weight:700;color:var(--muted);margin:2px 0 8px}
+.monthGrid{grid-template-rows:repeat(6,clamp(38px,5.25dvh,49px));animation:enterMonth .2s ease-out both}
+.monthGrid.prev{--shift:-15px}
+.monthGrid.next{--shift:15px}
+@keyframes enterMonth{from{transform:translateX(var(--shift));opacity:.3}}
+.monthGrid button{border-radius:12px;min-height:0;padding:0;flex-direction:column;gap:1px;line-height:1;font-size:.94rem;touch-action:pan-y;color:var(--ink)}
+.monthGrid button span{height:13px;display:flex;align-items:center;gap:1px}
+.monthGrid button.marked{background:var(--accent);color:#221f22}
+.monthGrid .lucide-heart-crack,.dayInfo .lucide-heart-crack{color:var(--red)}
+.monthGrid button.marked svg.lucide-heart-crack{color:#8f2337}
+.monthGrid button.isToday{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.monthGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.monthGrid button:disabled{opacity:.3}
+.calendarKey{font-size:.78rem;color:var(--muted);gap:4px;flex-wrap:wrap;margin-top:12px}
+.calendarKey span{margin-left:auto}
+.calendarKey .lucide-heart-crack{margin-left:7px}
+.dayInfo{border-top:1px solid var(--border);margin-top:14px;padding-top:13px;min-height:92px}
+.dayInfo h3{margin:0 0 8px;font-size:1.02rem}
+.dayInfo div{font-size:.92rem;padding:4px 0}
+.dayInfo b{overflow-wrap:anywhere;flex:1}
+.dayInfo p,.dayInfo span{color:var(--muted);font-size:.9rem}
+@media(max-width:365px){.weekOpen svg{display:none}.calendarDialog{padding:13px}.progress .weekOpen{font-size:1rem}.monthRow,.pickers{gap:4px}.progress .row{gap:4px}}
+@media(prefers-reduced-motion:reduce){.ambience,.art:before,.art:after,.character,.floating,.monthGrid{animation:none}.combo,button{transition:none}button:active{transform:none}}
+@media(max-height:700px){
+ .calendarDialog{max-height:96dvh;padding:14px}
+ .calendar{margin-top:8px}.calendarTools,.monthRow{margin-bottom:6px}
+ .monthGrid{grid-template-rows:repeat(6,37px)}
+ .dayInfo{padding-top:8px;margin-top:8px;min-height:60px}
+ .calendarKey{margin-top:8px}
+}
