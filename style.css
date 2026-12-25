@@ -99,3 +99,15 @@ input[type=checkbox]{width:21px;height:21px;accent-color:var(--primary)}
 .step b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft)}
 .hint{padding:18px 12px;color:var(--muted);font-size:.91rem;line-height:1.5;text-align:center}
 @media(prefers-reduced-motion:reduce){.welcome img{animation:none}}
+dialog:has(.account){overflow-y:auto}
+.account,.account form{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.account form{margin-top:0}
+.account p{color:var(--muted);font-size:.97rem;line-height:1.45;overflow-wrap:anywhere}
+.account .error{color:var(--ink);margin:0}
+.account label{font-weight:700}
+.account input{margin-top:7px;font-weight:500}
+.account button,.account .fileLink{min-height:46px;white-space:normal;text-align:center}
+.account .fileLink{display:flex;justify-content:center;align-items:center;gap:7px;color:var(--ink);border-radius:24px;border:1px solid var(--border);text-decoration:none;font-weight:700}
+.statusLine{display:flex;align-items:flex-start;gap:12px}
+.statusLine svg{flex-shrink:0;margin-top:1px}
+.statusLine b{display:block;margin-bottom:4px}
